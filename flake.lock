@@ -437,11 +437,11 @@
     "oca-server-ux": {
       "flake": false,
       "locked": {
-        "lastModified": 1794564434,
-        "narHash": "sha256-OPlKoza9UMa4xAsuLkEnn+ojOIFpYP6pontLvOPN1Zo=",
+        "lastModified": 1797374815,
+        "narHash": "sha256-OoBlQQX2EoZ45omyySLI76+aj3ZVWZ8ckffR/24Drrk=",
         "owner": "OCA",
         "repo": "server-ux",
-        "rev": "c69ed17abb938c1a46e295118834a3e1b6319da3",
+        "rev": "2c17d7174236547a7ebed2b5eb43d4d26f1a996f",
         "type": "github"
       },
       "original": {
