@@ -2,7 +2,7 @@
   "name": "app-builder-tools",
   "private": true,
   "version": "0.0.0",
-  "description": "The locked lint tools (odoo-nix's js-xml module) and the type checkers (see TYPING.md), and `npm run build`, which compiles every addon's TypeScript through each addon's own package.json.",
+  "description": "The locked lint tools (odoo-nix's js-xml module) and the type checkers (see TYPING.md), and `pnpm run build`, which compiles every addon's TypeScript through each addon's own package.json.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "clean": "node scripts/build.mjs --clean",
@@ -12,6 +12,7 @@
     "lint:ts": "eslint -c eslint.typescript.config.mjs '**/*.ts'"
   },
   "devDependencies": {
+    "@eslint/js": "9.12.0",
     "@odoo/owl": "2.8.3",
     "@prettier/plugin-xml": "3.4.1",
     "eslint": "9.12.0",
@@ -21,5 +22,11 @@
     "pyright": "^1.1.389",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.15.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0"
+    }
   }
 }

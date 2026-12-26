@@ -1,5 +1,5 @@
 # The install without Nix. The compiled .js is not committed and the manifests name it,
-# so a plain clone serves an empty console until `npm run build` has run. This proves, on a
+# so a plain clone serves an empty console until `pnpm run build` has run. This proves, on a
 # GitHub-hosted runner with nothing but Node and Python, that a clean clone builds into an
 # installable tree (scripts/dist.py: every .ts compiled, every asset a manifest names
 # found), packs that tree, and attaches the zip to a release: unpacked into an addons path
@@ -88,10 +88,12 @@ jobs:
             exit 1
           fi
 
-      # The commands the README gives. `npm ci` installs the root's lint tools, which the
+      # The commands the README gives. `pnpm install` installs the root's lint tools, which the
       # build does not need: it is here because it is what a reader would type.
-      - name: npm ci && npm run build
-        run: npm ci && npm run build
+      - name: pnpm install && pnpm run build
+        run: |
+          npm install --global "pnpm@$(node -p 'require("./package.json").devEngines.packageManager.version')"
+          pnpm install --frozen-lockfile && pnpm run build
 
       - name: The built tree is installable
         run: |

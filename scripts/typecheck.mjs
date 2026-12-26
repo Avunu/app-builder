@@ -31,8 +31,8 @@ import path from "node:path";
 const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 const result = spawnSync(
-  process.platform === "win32" ? "npx.cmd" : "npx",
-  ["tsc", "-p", "tsconfig.json", "--noEmit", "--pretty", "false"],
+  process.platform === "win32" ? "pnpm.cmd" : "pnpm",
+  ["exec", "tsc", "-p", "tsconfig.json", "--noEmit", "--pretty", "false"],
   { cwd: repoRoot, encoding: "utf8" }
 );
 

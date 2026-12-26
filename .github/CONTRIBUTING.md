@@ -71,8 +71,8 @@ nix develop --no-pure-eval .#odoo-nix-lint -c odoo-nix gate lint
 
 # types: pyright, tsc and the type-aware eslint (the manual hook stage)
 prek run -c .pre-commit-config.yaml --hook-stage manual -a
-npm run typecheck            # tsc alone
-npm run lint:ts              # type-aware eslint alone
+pnpm run typecheck           # tsc alone
+pnpm run lint:ts             # type-aware eslint alone
 
 # tests: one addon while working, everything before a pull request
 odoo test app_builder_view

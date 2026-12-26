@@ -14,8 +14,8 @@ ones that cite "Known traps" refer to the section of that name below.
 | What                              | Tool                           | Configuration                                                    | Run it                      |
 | --------------------------------- | ------------------------------ | ---------------------------------------------------------------- | --------------------------- |
 | Python types                      | pyright                        | `pyrightconfig.json`                                             | `node_modules/.bin/pyright` |
-| TypeScript types                  | `tsc --noEmit`                 | `tsconfig.json`, through `scripts/typecheck.mjs`                 | `npm run typecheck`         |
-| Unsafe `any` at the Odoo boundary | typescript-eslint (type-aware) | `eslint.typescript.config.mjs`                                   | `npm run lint:ts`           |
+| TypeScript types                  | `tsc --noEmit`                 | `tsconfig.json`, through `scripts/typecheck.mjs`                 | `pnpm run typecheck`        |
+| Unsafe `any` at the Odoo boundary | typescript-eslint (type-aware) | `eslint.typescript.config.mjs`                                   | `pnpm run lint:ts`          |
 | Python style and annotations      | ruff                           | `.ruff.toml`                                                     | `odoo-nix gate lint`        |
 | Runtime types of `tools/`         | typeguard, during the tests    | `APP_BUILDER_TYPEGUARD=1` (set under `ODOO_NIX_CI`, `flake.nix`) | `odoo-nix gate test`        |
 
@@ -157,7 +157,7 @@ tool, not in that setup, and still applies.
   reports their pre-existing errors as if they were ours. `scripts/typecheck.mjs` groups
   tsc's output into diagnostic blocks and drops every block whose file path leaves this
   repo (always via a `../` path-alias hop) -- not a path allowlist, a "did tsc have to
-  leave this repo to find it" test. Re-run `npm run typecheck` after any OCB bump to
+  leave this repo to find it" test. Re-run `pnpm run typecheck` after any OCB bump to
   confirm the split still holds; a new `//@ts-check` file inside a path this repo _does_
   own would need a different fix.
 - Odoo's own ambient `@types/*.d.ts` files are not all safe to bulk `include`:
