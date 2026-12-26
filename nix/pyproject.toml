@@ -115,6 +115,7 @@ packages = []
 [tool.uv.extra-build-dependencies]
 # >>> odoo-nix: sdist build deps (managed) >>>
 "docopt" = ["setuptools"]
+"gevent" = ["setuptools"]
 "odoo" = ["setuptools"]
 "ofxparse" = ["setuptools"]
 "python-ldap" = ["setuptools"]
@@ -124,7 +125,7 @@ packages = []
 
 [tool.odoo-nix]
 schema = 1
-profile = "github:Avunu/odoo-standards-profile/v1"
+profile = "github:Avunu/odoo-standards-profile/release"
 repo = "Avunu/app-builder"
 integration-branch = "develop"
 
@@ -147,6 +148,11 @@ test-timeout-minutes = 120
 # lets a bot pull request merge. Back to odoo-nix's own default: Dependabot
 # still rebases a pull request whose lock conflicts with develop.
 update-branches = false
+
+# Pull requests merge to develop; a release bumps the addons and moves 18.0.
+[tool.odoo-nix.releases]
+branching = "develop+series"
+release-branch = false
 
 [tool.odoo-nix.js-xml]
 # ES modules, which the managed eslint config parses as scripts. .ts has its own.

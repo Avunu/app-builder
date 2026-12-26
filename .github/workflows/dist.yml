@@ -70,6 +70,9 @@ jobs:
           node-version: 22
           package-manager-cache: false
 
+      # The version package.json pins (devEngines.packageManager).
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
       - name: A clean clone has no compiled .js
         run: |
           set -euo pipefail
@@ -91,9 +94,7 @@ jobs:
       # The commands the README gives. `pnpm install` installs the root's lint tools, which the
       # build does not need: it is here because it is what a reader would type.
       - name: pnpm install && pnpm run build
-        run: |
-          npm install --global "pnpm@$(node -p 'require("./package.json").devEngines.packageManager.version')"
-          pnpm install --frozen-lockfile && pnpm run build
+        run: pnpm install --frozen-lockfile && pnpm run build
 
       - name: The built tree is installable
         run: |
