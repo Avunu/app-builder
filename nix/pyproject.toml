@@ -81,6 +81,7 @@ constraint-dependencies = ["setuptools<81"]
     "odoo-addon-base_tier_validation" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation" }
     "odoo-addon-base_tier_validation_confirm_auth" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_confirm_auth" }
     "odoo-addon-base_tier_validation_correction" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_correction" }
+    "odoo-addon-base_tier_validation_delegation" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_delegation" }
     "odoo-addon-base_tier_validation_formula" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_formula" }
     "odoo-addon-base_tier_validation_forward" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_forward" }
     "odoo-addon-base_tier_validation_server_action" = { path = "../.odoo-nix/modules/server-ux/base_tier_validation_server_action" }
