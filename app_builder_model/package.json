@@ -10,5 +10,11 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0"
+    }
   }
 }

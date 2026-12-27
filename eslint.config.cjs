@@ -3,7 +3,7 @@ var globals = require('globals');
 jsdoc = require("eslint-plugin-jsdoc");
 
 const config = [{
-    ignores: ["scripts/**", "eslint.typescript.config.mjs**"],
+    ignores: ["eslint.config.cjs", "prettier.config.cjs", "scripts/**", "eslint.typescript.config.mjs**"],
 }, {
     plugins: {
       jsdoc,

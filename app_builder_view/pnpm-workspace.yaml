@@ -1,0 +1,4 @@
+# esbuild's install script only swaps its launcher for the binary its optional dependency
+# already installed; the launcher runs without it.
+allowBuilds:
+  esbuild: false

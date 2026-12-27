@@ -3,7 +3,7 @@
 """Check that this tree is installable, and pack it for a release.
 
 The compiled ``.js`` is not committed, and the manifests name it, so a tree is
-only installable once ``npm run build`` (or the Nix build) has run. Odoo does
+only installable once ``pnpm run build`` (or the Nix build) has run. Odoo does
 not complain about an asset that is not there: the addons install and the
 console never appears. This says so instead.
 
@@ -97,7 +97,7 @@ def check(root: Path) -> list[str]:
             if not js.with_suffix(".ts").is_file():
                 problems.append(
                     f"{js.relative_to(root)}: stale (its .ts is gone); "
-                    "`npm run build` removes it"
+                    "`pnpm run build` removes it"
                 )
         for bundle, entry in asset_paths(manifest(root, addon)):
             # Another repository's file (web/static/...) is not ours to find.
@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"dist: {problem}", file=sys.stderr)
         print(
             f"dist: {len(problems)} problem(s): this tree is not installable. "
-            "Run `npm run build` first.",
+            "Run `pnpm run build` first.",
             file=sys.stderr,
         )
         return 1
